@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Love Story - Photo Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 4rem;
+            color: white;
+            padding: 3rem 0;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            animation: fadeInDown 1s ease-out;
+            background: linear-gradient(45deg, #fff, #f8f9fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease-out 0.3s both;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .photo-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.3);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .photo-card:nth-child(odd) {
+            animation-delay: 0.1s;
+        }
+
+        .photo-card:nth-child(even) {
+            animation-delay: 0.2s;
+        }
+
+        .image-container {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .couple-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-container:hover .couple-image {
+            transform: scale(1.05);
+        }
+
+        .placeholder-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f0f2f5, #e1e5e9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #999;
+        }
+
+        .photo-content {
+            padding: 2rem;
+        }
+
+        .photo-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .photo-description {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #555;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .photo-date {
+            font-size: 0.9rem;
+            color: #888;
+            text-align: center;
+            margin-top: 1rem;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 4rem 0;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            display: block;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .heart-divider {
+            text-align: center;
+            font-size: 2rem;
+            margin: 3rem 0;
+            animation: pulse 2s infinite;
+        }
+
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.9);
+            padding: 3rem 0;
+            font-size: 1.2rem;
+            font-style: italic;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
+            .image-container {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .photo-card {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>Our Love Story</h1>
+            <p>Twenty moments that capture our beautiful journey together</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <span class="stat-number">20</span>
+                <span class="stat-label">Precious Memories</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">∞</span>
+                <span class="stat-label">Love Stories</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-number">2</span>
+                <span class="stat-label">Hearts as One</span>
+            </div>
+        </div>
+
+        <div class="photo-grid">
+            <!-- Photo 1 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo1.jpg" alt="Our First Date" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Our First Date</h3>
+                    <p class="photo-description">
+                        Replace this with your beautiful memory description. Write about what made this moment special, 
+                        how you both felt, and why this photo holds a special place in your hearts.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo2.jpg" alt="The Proposal" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">The Proposal</h3>
+                    <p class="photo-description">
+                        Share the story of this magical moment. Describe the emotions, the setting, 
+                        and what made this day unforgettable in your love story.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo3.jpg" alt="Wedding Day" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Our Wedding Day</h3>
+                    <p class="photo-description">
+                        The day we said "I do" - describe the joy, the celebration, and the beginning 
+                        of your married life together.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo4.jpg" alt="Honeymoon" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Honeymoon Bliss</h3>
+                    <p class="photo-description">
+                        Our first adventure as newlyweds. Write about the destination, the experiences, 
+                        and the memories you created together.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo5.jpg" alt="First Anniversary" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">First Anniversary</h3>
+                    <p class="photo-description">
+                        Celebrating one year of marriage. Reflect on how much you've grown together 
+                        and the adventures of your first year.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo6.jpg" alt="Vacation Adventure" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Adventure Together</h3>
+                    <p class="photo-description">
+                        One of our favorite travel memories. Describe the place, the adventure, 
+                        and what made this trip so special for both of you.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 7 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo7.jpg" alt="Cozy Moment" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Cozy Evening</h3>
+                    <p class="photo-description">
+                        Sometimes the simplest moments are the most precious. Write about this 
+                        quiet, intimate moment you shared together.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 8 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo8.jpg" alt="Celebration" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Celebration Time</h3>
+                    <p class="photo-description">
+                        A moment of joy and celebration. Share what you were celebrating and 
+                        how wonderful it felt to share this happiness together.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 9 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo9.jpg" alt="Outdoor Fun" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Outdoor Adventures</h3>
+                    <p class="photo-description">
+                        Exploring the great outdoors together. Describe the activity, the scenery, 
+                        and how much fun you had on this adventure.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 10 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo10.jpg" alt="Holiday Memory" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Holiday Magic</h3>
+                    <p class="photo-description">
+                        A special holiday moment. Write about the traditions you share, the joy 
+                        of celebrating together, and what makes holidays special with your partner.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 11 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo11.jpg" alt="Date Night" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Perfect Date Night</h3>
+                    <p class="photo-description">
+                        A romantic evening out. Describe where you went, what you did, 
+                        and why date nights are so important to your relationship.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 12 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo12.jpg" alt="Milestone Moment" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Important Milestone</h3>
+                    <p class="photo-description">
+                        A significant moment in your relationship. Share what milestone this represents 
+                        and why it's meaningful to both of you.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 13 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo13.jpg" alt="Laughing Together" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Laughter & Joy</h3>
+                    <p class="photo-description">
+                        Captured in a moment of pure joy and laughter. Write about what was making 
+                        you both laugh and why humor is so important in your relationship.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 14 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo14.jpg" alt="Sunset Moment" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Golden Hour</h3>
+                    <p class="photo-description">
+                        A beautiful moment during golden hour. Describe the setting, the peaceful 
+                        feeling, and what makes moments like these so special.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 15 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo15.jpg" alt="Family Time" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">With Loved Ones</h3>
+                    <p class="photo-description">
+                        Surrounded by family and friends. Write about the importance of your loved ones 
+                        and how they've supported your relationship.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 16 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo16.jpg" alt="New Experience" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Trying Something New</h3>
+                    <p class="photo-description">
+                        Stepping out of your comfort zone together. Describe the new experience 
+                        you tried and how it brought you closer together.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 17 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo17.jpg" alt="Quiet Moment" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Peaceful Together</h3>
+                    <p class="photo-description">
+                        A serene, quiet moment. Write about the comfort of simply being together 
+                        and enjoying each other's presence.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 18 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo18.jpg" alt="Achievement" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Shared Achievement</h3>
+                    <p class="photo-description">
+                        Celebrating a goal you achieved together. Describe the accomplishment 
+                        and how teamwork made it possible.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 19 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo19.jpg" alt="Recent Memory" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Recent Joy</h3>
+                    <p class="photo-description">
+                        A recent beautiful memory. Share what happened and why this moment 
+                        represents where you are in your relationship today.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+
+            <!-- Photo 20 -->
+            <div class="photo-card">
+                <div class="image-container">
+                    <div class="placeholder-image">📷</div>
+                    <!-- Replace with: <img src="photo20.jpg" alt="Future Dreams" class="couple-image"> -->
+                </div>
+                <div class="photo-content">
+                    <h3 class="photo-title">Looking Forward</h3>
+                    <p class="photo-description">
+                        The most recent addition to your gallery. Write about your dreams for the future 
+                        and all the beautiful moments still to come in your love story.
+                    </p>
+                    <p class="photo-date">Date: Replace with actual date</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="heart-divider">💕 💖 💕</div>
+
+        <div class="footer">
+            <p>"Every love story is beautiful, but ours is my favorite"</p>
+        </div>
+    </div>
+</body>
+</html>
